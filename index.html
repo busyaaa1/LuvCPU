@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LuvCPU</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:linear-gradient(135deg,#ffd6c9,#ffc0cb,#ffe6d9);
+
+min-height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+color:#6b3b3b;
+
+overflow:hidden;
+
+}
+
+/* контейнер цветков */
+
+.flowers{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+}
+
+/* цветок */
+
+.flower{
+
+position:absolute;
+
+font-size:20px;
+
+opacity:0.35;
+
+animation:flowerUp linear infinite;
+
+}
+
+/* движение вверх */
+
+@keyframes flowerUp{
+
+0%{
+transform:translateY(110vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(-10vh) rotate(360deg);
+}
+
+}
+
+/* карточка */
+
+.card{
+
+background:rgba(255,255,255,0.65);
+
+backdrop-filter:blur(10px);
+
+padding:40px;
+
+border-radius:24px;
+
+width:520px;
+
+max-width:100%;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+
+animation:cardFloat 6s ease-in-out infinite;
+
+z-index:2;
+
+}
+
+@keyframes cardFloat{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+100%{transform:translateY(0)}
+
+}
+
+.title{
+
+font-size:30px;
+
+font-weight:600;
+
+margin-bottom:12px;
+
+}
+
+.subtitle{
+
+margin-bottom:25px;
+
+opacity:0.85;
+
+line-height:1.6;
+
+}
+
+.section{
+
+margin-top:18px;
+
+line-height:1.6;
+
+}
+
+.section h3{
+
+margin-bottom:6px;
+
+font-weight:500;
+
+}
+
+button{
+
+margin-top:25px;
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:14px;
+
+background:#ffb7a5;
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.25s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+
+}
+
+.size{
+
+margin-top:8px;
+
+font-size:13px;
+
+opacity:0.7;
+
+text-align:center;
+
+}
+
+/* мобильная версия */
+
+@media (max-width:600px){
+
+.card{
+padding:25px;
+}
+
+.title{
+font-size:24px;
+}
+
+.subtitle{
+font-size:14px;
+}
+
+.section{
+font-size:14px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="flowers" id="flowers"></div>
+
+<div class="card">
+
+<div class="title">🌸 LuvCPU</div>
+
+<div class="subtitle">
+Минималистичный и эстетичный виджет для мониторинга нагрузки процессора в реальном времени.  
+Следите за "сердцебиением" вашего ПК.
+</div>
+
+<div class="section">
+<h3>Технологии</h3>
+Rust
+</div>
+
+<div class="section">
+<h3>Как запустить</h3>
+1. Скачать архив<br>
+2. Распаковать папку<br>
+3. Запустить luv_cpu.exe<br>
+4. Виджет появится на экране
+</div>
+
+<div class="section">
+<h3>Важно</h3>
+Программа работает в режиме Always on Top, чтобы вы всегда видели нагрузку процессора.
+</div>
+
+<a href="LuvCPU.rar" download>
+<button>Скачать для Windows</button>
+</a>
+
+<div class="size" id="size">Определяем размер...</div>
+
+</div>
+
+<script>
+
+/* размер файла */
+
+async function getFileSize(){
+
+try{
+
+let response = await fetch("LuvCPU.rar",{method:"HEAD"});
+let size = response.headers.get("Content-Length");
+
+if(size){
+
+size = (size / 1024 / 1024).toFixed(2);
+
+document.getElementById("size").innerText="Размер: "+size+" MB";
+
+}
+
+}catch{
+document.getElementById("size").innerText="Размер файла";
+}
+
+}
+
+getFileSize();
+
+/* генерация цветков */
+
+const flowersContainer = document.getElementById("flowers");
+
+const flowerTypes = ["🌸","🌺","🌼","🌷"];
+
+for(let i=0;i<25;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerText=flowerTypes[Math.floor(Math.random()*flowerTypes.length)];
+
+flower.style.left=Math.random()*100+"%";
+
+flower.style.animationDuration=(6+Math.random()*10)+"s";
+
+flower.style.fontSize=(16+Math.random()*14)+"px";
+
+flower.style.animationDelay=(Math.random()*10)+"s";
+
+flowersContainer.appendChild(flower);
+
+}
+
+</script>
+
+</body>
+</html>
